@@ -50,12 +50,13 @@ nav{position:relative;z-index:3;display:flex;align-items:center;gap:36px;padding
 #test{position:relative;height:max(680px,100svh);max-height:1040px;background:radial-gradient(75% 65% at 82% 55%,#2c1015 0,var(--ink) 100%)}#fan{position:absolute;inset:0;width:100%;height:100%}#test .w{position:relative;z-index:1}
 .say{padding-top:clamp(60px,10vh,120px)}.say p{margin-top:26px;max-width:38ch;color:var(--mute)}#tag{position:absolute;right:max(40px,calc(50vw - 680px));z-index:1;text-align:right;color:#ff8663;font-size:16px;line-height:1.4;padding:12px 0;pointer-events:none}@media(max-width:760px){#tag{right:22px;font-size:15px}}
 #odds{padding:90px 0 190px}.trio{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:50px;align-items:end}.trio .n{font-size:clamp(64px,8.4vw,136px)}.trio div:first-child .n{font-size:clamp(120px,19vw,310px);font-weight:100;line-height:.8;letter-spacing:-.07em;margin-left:-.05em;background:linear-gradient(100deg,#ffe3d2 5%,#ff8a5c 45%,#e5401b 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em .08em .06em .02em}.trio p:not(.n){margin-top:22px;max-width:27ch;color:var(--mute)}
-.hours{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px;margin-top:150px;align-items:center}.hours h2{font-size:clamp(40px,4.8vw,78px)}.hours p{margin-top:26px;color:var(--mute)}#heat{display:grid;grid-template-columns:48px repeat(6,minmax(0,1fr));gap:2px;font-size:15px}#heat span{height:72px;display:grid;place-items:center;position:relative}#heat .h,#heat .m{color:var(--mute)}#heat .h{height:30px}
-#heat i{position:absolute;left:50%;top:50%;width:calc(var(--q)*68px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 26%,#ffc5a6 0,#f0603a 26%,#a82a14 62%,#3a0d0c 100%);opacity:calc(.45 + var(--q)*.55)}#heat em{position:relative;font-style:normal;font-weight:500;text-shadow:0 1px 5px #2a0808b3}
-@media(max-width:860px){.trio,.hours{grid-template-columns:minmax(0,1fr);gap:44px}.hours{margin-top:90px}#heat{grid-template-columns:36px repeat(6,minmax(0,1fr));font-size:13px}#heat span{height:52px}#heat i{width:calc(var(--q)*48px)}}
+.hours{margin-top:150px}.hh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 80px;align-items:end}.hours h2{font-size:clamp(40px,4.8vw,78px)}.hours p{margin-top:26px;color:var(--mute);max-width:54ch}
+#hr b{display:block;font:200 clamp(64px,7vw,112px)/.9 Jost,sans-serif;letter-spacing:-.05em;color:#ff8663}#hr span{display:block;margin-top:14px}#hr small{display:block;font-size:16px;color:var(--mute)}
+#heat{position:relative;margin-top:56px;height:clamp(300px,34vw,440px);touch-action:pan-y;cursor:crosshair;border-radius:8px}#heat:focus-visible{outline:2px solid var(--rose);outline-offset:6px}#heat svg{display:block;width:100%;height:100%;overflow:visible}#heat text{font:400 15px Host,sans-serif;fill:var(--mute)}#heat text.v{font-size:16px;fill:var(--pearl)}#heat path{transition:opacity .2s}
+@media(max-width:860px){.trio,.hh{grid-template-columns:minmax(0,1fr);gap:44px}.hh{gap:34px}.hours{margin-top:90px}#heat{margin-top:40px;height:320px}#heat text{font-size:13px}}
 </style>
 <section id="test"><canvas id="fan" role="img" aria-label="Every 24 hour price path of the last 30 days from one starting point. Paths that cross the liquidation line burn out."></canvas><div id="tag"></div><div class="w say"><h2>Here is what breaks it</h2><p>Every line is one real day after one real entry. The burning ones reached your liquidation price.</p></div></section>
-<section id="odds"><div class="w"><div class="trio" id="trio"></div><div class="hours"><div><h2>Some hours cost more</h2><p>Average worst move in the day after entry, by when you opened, in your time zone. Stock perps keep trading at night, while the exchange behind them is shut.</p></div><div id="heat"></div></div></div></section>
+<section id="odds"><div class="w"><div class="trio" id="trio"></div><div class="hours"><div class="hh"><div><h2>Some hours cost more</h2><p>The week as one sheet of liquid. Where it hangs lower, the price went further against people who opened at that hour, over the next day. A month holds only four or five of each weekday, so one bad day can pull it down.</p></div><div id="hr" role="status"></div></div><div id="heat" tabindex="0" role="slider" aria-label="Time of the week" aria-valuemin="0" aria-valuemax="41"></div></div></div></section>
 <div class="dock"><select id="mk" aria-label="Market"></select><div class="seg" id="sd" role="group" aria-label="Side"><button type="button" data-v="1" aria-pressed="true">Long</button><button type="button" data-v="-1" aria-pressed="false">Short</button></div><div class="lv"><b id="lvv">5x</b><div class="rail"><svg id="risk" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><i id="pt"></i><em id="lim" hidden></em><input type="range" id="lv" aria-label="Leverage" min="0" max="1000" value="411" aria-valuetext="5x"></div></div><p class="fate" id="fate" role="status">Loading live prices</p></div>
 </div>
 
@@ -538,7 +539,7 @@ async function stress(){
   if(my!==job)return;
   c=c.filter(k=>k.t>=Date.now()-30*864e5);const r=tighten(K.replay(c,dir,L,m.mm,m.maxLev),m,dir),v=nowOf(m);
   $('now').hidden=!v;if(v)$('now').innerHTML=`${esc(m.sym)} risk now <b>${v.score} of 100</b>, ${OutliqRisk.BANDS[OutliqRisk.band(v.score)].toLowerCase()}<span>. Rougher than ${v.score}% of the last 30 days</span>.`;
-  if(r.n<24){$('now').hidden=true;run=null;paths=[];motes=[];cx.clearRect(0,0,cv.width,cv.height);$('tag').hidden=true;$('trio').innerHTML=$('heat').innerHTML='';$('fate').textContent=m.sym+' is too new to test. Pick another market.';return}
+  if(r.n<24){$('now').hidden=true;run=null;paths=[];motes=[];cx.clearRect(0,0,cv.width,cv.height);$('tag').hidden=true;wk.at=[];$('trio').innerHTML=$('heat').innerHTML=$('hr').innerHTML='';$('fate').textContent=m.sym+' is too new to test. Pick another market.';return}
   run=r;
   risk(m,r);const snap=L>r.safeLev;$('fate').innerHTML=snap&&L<=r.month?`<b>It let go.</b> Too much for <br>current volatility`:snap?`<b>It let go.</b> ${r.dead} of ${r.n} entries <br>liquidated, half within ${r.half} h`:r.safeLev<r.month?`<b class="ok">Holding.</b> The limit at current <br>volatility is ${r.safeLev.toFixed(1)}x`:`<b class="ok">Holding.</b> 95% of entries <br>survive up to ${r.safeLev.toFixed(1)}x`;pull(L,m,r);
   clearTimeout(later);later=setTimeout(()=>{if(my!==job)return;
@@ -548,11 +549,40 @@ async function stress(){
   },shown===m.id+'/'+dir?160:0);
 }
 function tag(){const m=M[$('mk').value];if(m&&run)$('tag').innerHTML=`Liquidated at ${price(m.mark*(1-dir*run.line))}<br>${pct(run.line,1)} ${dir>0?'below':'above'} now`}
+// The week as one sheet of liquid: 42 slots of four hours, depth is the average worst move, measured from zero.
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],wk={v:[],at:[],sel:0,id:0};
+const hh=h=>String(h%24).padStart(2,0)+':00';
 function heat(){
-  const g=Array.from({length:7},()=>Array.from({length:6},()=>[0,0]));run.entries.forEach(e=>{const d=new Date(e.t),c=g[(d.getDay()+6)%7][d.getHours()>>2];c[0]+=e.worst;c[1]++});
-  const v=g.flat().filter(c=>c[1]).map(c=>c[0]/c[1]),lo=Math.min(...v),hi=Math.max(...v);
-  $('heat').innerHTML='<span class="h"></span>'+[0,4,8,12,16,20].map(h=>`<span class="h">${String(h).padStart(2,0)}:00</span>`).join('')+g.map((r,i)=>`<span class="m">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}</span>`+r.map(([s,n])=>{if(!n)return'<span></span>';const q=(s/n-lo)/(hi-lo||1);return`<span><i style="--q:${(.34+q*.66).toFixed(2)}"></i><em>${pct(s/n,1)}</em></span>`}).join('')).join('');
+  const g=Array.from({length:42},()=>[0,0]);run.entries.forEach(e=>{const d=new Date(e.t),c=g[(d.getDay()+6)%7*6+(d.getHours()>>2)];c[0]+=e.worst;c[1]++});
+  wk.v=g.map(c=>c[1]?c[0]/c[1]:null);const ok=wk.v.filter(x=>x!=null);if(!ok.length){$('heat').innerHTML=$('hr').innerHTML='';return}
+  wk.hi=Math.max(...ok);wk.lo=Math.min(...ok);wk.worst=wk.v.indexOf(wk.hi);wk.sel=wk.worst;
+  const from=wk.at.length?wk.at.slice():wk.v.map(()=>0),to=wk.v.map(x=>(x||0)/wk.hi),t0=performance.now();cancelAnimationFrame(wk.id);
+  const go=t=>{const u=calm?1:Math.min(1,Math.max(0,(t-t0)/900)),k=1-(1-u)**4;wk.at=to.map((x,i)=>from[i]+(x-from[i])*k);sheet();if(u<1)wk.id=requestAnimationFrame(go)};go(t0);if(!calm)setTimeout(()=>{wk.at=to;sheet()},1100);
 }
+function sheet(){
+  const box=$('heat'),W=box.clientWidth,H=box.clientHeight;if(!W||!wk.at.length)return;
+  const s=W/42,y0=34,max=H-y0-92,small=W<700,f=x=>x.toFixed(1),i0=wk.sel,mid=i=>(i+.5)*s,Y=i=>y0+wk.at[i]*max;
+  // Smooth edge through every slot, never overshooting a value (monotone cubic).
+  const n=42,d=[],m=[];for(let i=0;i<n-1;i++)d[i]=(Y(i+1)-Y(i))/s;for(let i=0;i<n;i++)m[i]=i&&i<n-1?(d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i])):0;
+  let edge=`M0 ${f(Y(0))}H${f(mid(0))}`;for(let i=0;i<n-1;i++)edge+=`C${f(mid(i)+s/3)} ${f(Y(i)+m[i]*s/3)} ${f(mid(i+1)-s/3)} ${f(Y(i+1)-m[i+1]*s/3)} ${f(mid(i+1))} ${f(Y(i+1))}`;edge+=`H${W}`;
+  const t=new Date(),now=((t.getDay()+6)%7*24+t.getHours()+t.getMinutes()/60)/4,at=x=>{const u=Math.max(0,Math.min(n-1,x-.5)),i=Math.min(n-2,Math.floor(u)),k=u-i,h=k*k*(3-2*k);return Y(i)+(Y(i+1)-Y(i))*h};
+  const x=mid(i0),y=Y(i0),r=small?7:9,c=y+(small?36:44),lx=Math.max(26,Math.min(W-26,x)),near=Math.abs(now*s-x)<56;
+  const drop=`M${f(x-r*.75)} ${f(y-1)}C${f(x-r*.3)} ${f(y+1)} ${f(x-r*.2)} ${f(y+6)} ${f(x-r*.2)} ${f(y+14)}C${f(x-r*.2)} ${f(c-r*1.6)} ${f(x-r)} ${f(c-r*.9)} ${f(x-r)} ${f(c)}A${r} ${r} 0 0 0 ${f(x+r)} ${f(c)}C${f(x+r)} ${f(c-r*.9)} ${f(x+r*.2)} ${f(c-r*1.6)} ${f(x+r*.2)} ${f(y+14)}C${f(x+r*.2)} ${f(y+6)} ${f(x+r*.3)} ${f(y+1)} ${f(x+r*.75)} ${f(y-1)}Z`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="wb" gradientUnits="userSpaceOnUse" x1="0" y1="${y0}" x2="0" y2="${y0+max}"><stop stop-color="#1c0a0c"/><stop offset=".45" stop-color="#4a140f"/><stop offset="1" stop-color="#b03a1c"/></linearGradient><linearGradient id="wl" gradientUnits="userSpaceOnUse" x1="0" y1="${y0}" x2="0" y2="${y0+max}"><stop stop-color="#8a3a25"/><stop offset=".5" stop-color="#f0744a"/><stop offset="1" stop-color="#ffd9c2"/></linearGradient><radialGradient id="wg" gradientUnits="userSpaceOnUse" cx="${f(x)}" cy="${f(y)}" r="${small?90:170}"><stop stop-color="#ff8a5c" stop-opacity=".6"/><stop offset="1" stop-color="#ff5a36" stop-opacity="0"/></radialGradient><linearGradient id="wd"><stop offset=".25" stop-color="#8f2a17"/><stop offset=".4" stop-color="#ffe0cb"/><stop offset=".54" stop-color="#f0744a"/><stop offset=".72" stop-color="#b5401f"/></linearGradient><filter id="wf" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>`+
+    DAYS.map((q,i)=>`<text x="${f((i+.5)*6*s)}" y="14" text-anchor="middle">${small?q.slice(0,3):q}</text>`).join('')+
+    `<path d="${edge}" fill="none" stroke="#ff5a36" stroke-opacity=".4" stroke-width="10" filter="url(#wf)"/><path d="${edge}V${y0}H0Z" fill="url(#wb)"/><path d="${edge}V${y0}H0Z" fill="url(#wg)"/>`+
+    [1,2,3,4,5,6].map(i=>`<path d="M${f(i*6*s)} ${y0}V${f(at(i*6))}" stroke="#f6f0ec" stroke-opacity=".1"/>`).join('')+
+    `<path d="${edge}" fill="none" stroke="url(#wl)" stroke-width="2"/><path d="${drop}" fill="url(#wd)"/>`+
+    `<path d="M${f(now*s)} ${y0}V${f(at(now))}" stroke="#a9e5c4" stroke-opacity=".6" stroke-dasharray="2 5"/><circle cx="${f(now*s)}" cy="${f(at(now))}" r="4" fill="#a9e5c4"/>`+(near?'':`<text x="${f(Math.max(16,Math.min(W-16,now*s)))}" y="${f(at(now)+24)}" text-anchor="middle" style="fill:#a9e5c4">Now</text>`)+
+    `<text class="v" x="${f(lx)}" y="${f(c+r+20)}" text-anchor="middle">${wk.v[i0]==null?'n/a':pct(wk.v[i0],1)}</text></svg>`;
+  const day=DAYS[Math.floor(i0/6)],h=i0%6*4,what=wk.v[i0]==null?'No entries yet':i0===wk.worst?'The most expensive time to open':wk.v[i0]===wk.lo?'The calmest time to open':`The worst slot costs ${pct(wk.hi,1)}`;
+  $('hr').innerHTML=`<b>${wk.v[i0]==null?'n/a':pct(wk.v[i0],1)}</b><span>${day}, ${hh(h)} to ${hh(h+4)}</span><small>${what}</small>`;
+  box.setAttribute('aria-valuenow',i0);box.setAttribute('aria-valuetext',`${day} ${hh(h)}, ${wk.v[i0]==null?'no entries':pct(wk.v[i0],1)}`);
+}
+const slot=i=>{i=Math.max(0,Math.min(41,i));if(i!==wk.sel){wk.sel=i;sheet()}};
+$('heat').onpointermove=$('heat').onpointerdown=e=>{const b=$('heat').getBoundingClientRect();slot(Math.floor((e.clientX-b.left)/b.width*42))};$('heat').onpointerleave=e=>{if(e.pointerType==='mouse')slot(wk.worst)};
+$('heat').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowUp:6,ArrowDown:-6}[e.key];if(d){e.preventDefault();slot(wk.sel+d)}};
+new ResizeObserver(sheet).observe($('heat'));
 $('mk').onchange=stress;$('lv').oninput=()=>{const L=toL(+$('lv').value);if(L===cur)return fill($('lv'));cur=L;stress()};
 $('lv').onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key],L=e.key==='Home'?1:e.key==='End'?maxL:d?cur+d:0;if(!d&&!L)return;e.preventDefault();setLev(L);stress()};
 drop.onhand=L=>{if(L!==cur){setLev(L);stress()}};
