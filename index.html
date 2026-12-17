@@ -354,6 +354,14 @@ const get=async p=>{const r=await fetch(API+p),j=await r.json().catch(()=>null);
 const mem={get(k){try{return localStorage.getItem('outliq.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('outliq.'+k,v)}catch{}}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fill=r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min||1)*100+'%');
 document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;a.rel='noopener';a.hidden=false}});
+// One page, plain addresses: /limits scrolls to #limits without loading anything.
+const spots=['test','limits','today','account','alerts','faq'],web=location.protocol.startsWith('http');
+const goTo=(id,how)=>{const e=spots.includes(id)&&$(id);(e||$('top')).scrollIntoView({behavior:how||(calm?'auto':'smooth')})};
+if(web){
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.hash.slice(1);if(id!=='top'&&!spots.includes(id))return;a.href=id==='top'?'/':'/'+id;a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname+location.hash!==a.pathname)history.pushState(null,'',a.pathname);goTo(id)})});
+  document.querySelectorAll('a[href^="docs.html"]').forEach(a=>{a.href=a.getAttribute('href').replace('docs.html','/docs')});
+  const id=location.hash.slice(1);if(spots.includes(id)){history.replaceState(null,'','/'+id);const hold=()=>goTo(id,'auto');hold();addEventListener('load',hold)}
+}
 let M={},dir=1;const order=()=>Object.values(M).sort((a,b)=>b.vol-a.vol),idOf=s=>order().find(m=>m.sym===s);
 
 const sig={},candles={};
@@ -712,13 +720,16 @@ function alarm(){
 }
 // Limits for the largest markets, loaded one by one when the table comes into view: Lighter allows 60 requests a minute.
 let limOn=false;
+// Every row has its place from the start, so the page below does not move while limits load.
+const limRows=done=>{const ids=new Set(done.map(d=>d[0].id));$('limr').innerHTML=done.map(([m,l,h])=>{const cell=v=>`<td class="hold"><b>${v.toFixed(1)}x</b><i style="--w:${Math.max(2,Math.min(100,v/m.maxLev*100)).toFixed(0)}%"></i></td>`;return`<tr><td><button type="button" data-m="${+m.id}">${esc(m.sym)}</button></td><td class="v">${nowOf(m)?.score??'New'}</td>${cell(l)}${cell(h)}<td>${m.maxLev}x</td></tr>`}).join('')+limList.filter(m=>!ids.has(m.id)).map(m=>{const c='<td class="hold" style="opacity:.35"><b>...</b><i style="--w:0%"></i></td>';return`<tr><td><button type="button" data-m="${+m.id}">${esc(m.sym)}</button></td><td class="v"></td>${c}${c}<td>${m.maxLev}x</td></tr>`}).join('')};
+let limList=[];
 async function limits(){
-  if(limOn||!order().length)return;limOn=true;const done=[];
-  for(const m of order().slice(0,12)){
+  if(limOn||!limList.length)return;limOn=true;const done=[];
+  for(const m of limList.slice()){
     const had=!!candles[m.id];
-    try{const c=(await load30(m.id)).filter(k=>k.t>=Date.now()-30*864e5),a=tighten(K.replay(c,1,2,m.mm,m.maxLev),m,1),b=tighten(K.replay(c,-1,2,m.mm,m.maxLev),m,-1);if(a.n<24)continue;
+    try{const c=(await load30(m.id)).filter(k=>k.t>=Date.now()-30*864e5),a=tighten(K.replay(c,1,2,m.mm,m.maxLev),m,1),b=tighten(K.replay(c,-1,2,m.mm,m.maxLev),m,-1);if(a.n<24){limList=limList.filter(x=>x!==m);limRows(done);continue}
       done.push([m,a.safeLev,b.safeLev]);
-      $('limr').innerHTML=done.map(([m,l,h])=>{const cell=v=>`<td class="hold"><b>${v.toFixed(1)}x</b><i style="--w:${Math.max(2,Math.min(100,v/m.maxLev*100)).toFixed(0)}%"></i></td>`;return`<tr><td><button type="button" data-m="${+m.id}">${esc(m.sym)}</button></td><td class="v">${nowOf(m)?.score??'New'}</td>${cell(l)}${cell(h)}<td>${m.maxLev}x</td></tr>`}).join('')}catch{}
+      limRows(done)}catch{}
     if(!had)await new Promise(r=>setTimeout(r,1400));
   }
   if(!done.length){$('limr').innerHTML='<tr><td colspan="5" style="color:var(--mute)">Prices did not load. Scroll back here in a minute.</td></tr>';limOn=false}
@@ -729,7 +740,7 @@ async function start(){
   try{M=K.readMarkets(await get('orderBookDetails'));if(!Object.keys(M).length)throw 0}
   catch{$('fate').textContent='Live prices did not load. Retrying.';showLev();pull(cur,0,{safeLev:15,rate:0});return setTimeout(start,5000)}
     $('mk').innerHTML=order().map(m=>`<option value="${+m.id}">${esc(m.sym)}</option>`).join('');const e=idOf('ETH');if(e)$('mk').value=e.id;
-  feed();connect();acc=example();draw();await stress();
+  limList=order().slice(0,12);limRows([]);feed();connect();acc=example();draw();await stress();
   const saved=mem.get('addr');if(saved){$('addr').value=saved;find(saved)}else{const a=acc;await ask(a.pools);draw()}
   setInterval(()=>{if(dirty)feed();if(!held&&!$('pools').contains(document.activeElement))draw();tag();alarm()},2000);setInterval(feed,30000);
   setInterval(()=>{if(real&&(!document.hidden||on))open(real).catch(()=>{})},30000);
