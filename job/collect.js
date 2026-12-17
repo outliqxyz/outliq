@@ -21,27 +21,27 @@ function limits(data, m, now) {
     catch (e) { console.error('limits', m.sym, e.message); }
   }
   if (Object.keys(lim).length < 5) throw new Error('Too few limits');
-  // Trades newest first, page by page, until the last trade we have seen or a week back.
-  const liq = new Map(old.liq.map(x => [x[0], x])), seen = {}, floor = {}; let pages = 0;
+  // Trades newest first, page by page, until the last trade we have seen. The first run takes one day; the week fills up by itself.
+  const liq = new Map(old.liq.map(x => [x[0], x])), seen = {}, late = []; let pages = 0; const DAY = 864e5, begin = Date.now() - DAY;
   for (const m of markets) {
-    const last = old.seen[m.sym] || 0, stop = Date.now() - WEEK; let cursor = '', top = 0, done = false, reached = Date.now();
+    const last = old.seen[m.sym] || 0, stop = last ? Date.now() - WEEK : begin; let cursor = '', top = 0, done = false;
     try {
       while (!done) {
         if (Date.now() - t0 > MAX_MS) break;
         const j = await page(`trades/history?symbol=${encodeURIComponent(m.sym)}&limit=4000${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`), d = j.data || []; pages++;
         for (const t of d) {
-          const id = K.num(t.history_id); top = Math.max(top, id); reached = Math.min(reached, t.created_at);
+          const id = K.num(t.history_id); top = Math.max(top, id);
           if (id <= last || t.created_at < stop) { done = true; break; }
           const l = X.readLiq(t); if (l) liq.set(l.id, [l.id, l.sym, l.side, +l.usd.toFixed(2), l.price, l.t]);
         }
         if (!j.has_more || !j.next_cursor || !d.length) done = true; cursor = j.next_cursor;
       }
     } catch (e) { console.error('trades', m.sym, e.message); }
-    seen[m.sym] = top || last; if (!done) floor[m.sym] = reached;
+    // A market that was not finished starts again from the same place next hour.
+    seen[m.sym] = done ? top || last : last; if (!done) late.push(m.sym);
   }
   const now = Date.now(), keep = [...liq.values()].filter(x => x[5] >= now - WEEK).sort((a, b) => b[5] - a[5]);
-  // The history is complete only since this moment. If time ran out on a market, the gap moves it forward.
-  const since = Math.max(now - WEEK, old.since || 0, ...Object.values(floor));
+  const since = Math.max(now - WEEK, old.since || begin);
   fs.writeFileSync(OUT, JSON.stringify({ at: now, since, limits: lim, liq: keep.filter(x => x[5] >= since), seen }));
-  console.log(`${Object.keys(lim).length} limits, ${keep.length} liquidations since ${new Date(since).toISOString()}, ${pages} pages, ${Math.round((now - t0) / 1000)} s${Object.keys(floor).length ? ', cut short: ' + Object.keys(floor).join(' ') : ''}`);
+  console.log(`${Object.keys(lim).length} limits, ${keep.length} liquidations since ${new Date(since).toISOString()}, ${pages} pages, ${Math.round((now - t0) / 1000)} s${late.length ? ', not finished: ' + late.join(' ') : ''}`);
 })().catch(e => { console.error(e.message); process.exit(1); });
