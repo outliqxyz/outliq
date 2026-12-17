@@ -360,7 +360,7 @@ const spots=['test','limits','today','account','alerts','faq'],web=location.prot
 const goTo=(id,how)=>{const e=spots.includes(id)&&$(id);(e||$('top')).scrollIntoView({behavior:how||(calm?'auto':'smooth')})};
 // Live data above a section can push it down. Hold the place for a few seconds, until the visitor moves the page.
 let pin=null;const unpin=()=>{if(pin){pin.disconnect();pin=null}};
-const hold=id=>{unpin();let first=true;const p=pin=new ResizeObserver(()=>{if(first){first=false;return}goTo(id,'auto')});p.observe(document.body);setTimeout(()=>{if(pin===p)unpin()},12000)};
+const hold=id=>{unpin();const tall=()=>document.body.scrollHeight;let was=tall();const p=pin=new ResizeObserver(()=>{if(tall()===was)return;was=tall();goTo(id,'auto')});p.observe(document.body);setTimeout(()=>{if(pin===p)unpin()},12000)};
 for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,unpin,{passive:true,capture:true});
 // A refresh always starts at the top. Back and forward go to the section in the address.
 history.scrollRestoration='manual';const again=performance.getEntriesByType('navigation')[0]?.type==='reload';
