@@ -357,10 +357,14 @@ document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.lin
 // One page, plain addresses: /limits scrolls to #limits without loading anything.
 const spots=['test','limits','today','account','alerts','faq'],web=location.protocol.startsWith('http');
 const goTo=(id,how)=>{const e=spots.includes(id)&&$(id);(e||$('top')).scrollIntoView({behavior:how||(calm?'auto':'smooth')})};
+// Live data above a section can push it down. Hold the place for a few seconds, until the visitor moves the page.
+let pin=null;const unpin=()=>{if(pin){pin.disconnect();pin=null}};
+const hold=id=>{unpin();let first=true;const p=pin=new ResizeObserver(()=>{if(first){first=false;return}goTo(id,'auto')});p.observe(document.body);setTimeout(()=>{if(pin===p)unpin()},12000)};
+for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,unpin,{passive:true,capture:true});
 if(web){
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.hash.slice(1);if(id!=='top'&&!spots.includes(id))return;a.href=id==='top'?'/':'/'+id;a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname+location.hash!==a.pathname)history.pushState(null,'',a.pathname);goTo(id)})});
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.hash.slice(1);if(id!=='top'&&!spots.includes(id))return;a.href=id==='top'?'/':'/'+id;a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(location.pathname+location.hash!==a.pathname)history.pushState(null,'',a.pathname);goTo(id);hold(id)})});
   document.querySelectorAll('a[href^="docs.html"]').forEach(a=>{a.href=a.getAttribute('href').replace('docs.html','/docs')});
-  const id=location.hash.slice(1);if(spots.includes(id)){history.replaceState(null,'','/'+id);const hold=()=>goTo(id,'auto');hold();addEventListener('load',hold)}
+  const id=location.hash.slice(1);if(spots.includes(id)){history.replaceState(null,'','/'+id);goTo(id,'auto');hold(id)}
 }
 let M={},dir=1;const order=()=>Object.values(M).sort((a,b)=>b.vol-a.vol),idOf=s=>order().find(m=>m.sym===s);
 
