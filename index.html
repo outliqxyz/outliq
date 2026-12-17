@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Outliq: find your limit on Robinhood Chain</title>
-<meta name="description" content="Pull the leverage and see where it snaps, on 30 days of real Robinhood Chain prices. Live liquidations, your distance to liquidation, and alerts for Lighter perps.">
-<meta name="theme-color" content="#0b0608"><link rel="canonical" href="https://outliq.xyz/"><meta property="og:type" content="website"><meta property="og:url" content="https://outliq.xyz/"><meta property="og:title" content="Outliq: find your limit"><meta property="og:description" content="Know your max leverage before you open. Live risk and liquidations for Lighter perps on Robinhood Chain."><meta property="og:image" content="https://outliq.xyz/card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@outliq">
+<title>Outliq: find your limit on Solana perps</title>
+<meta name="description" content="Pull the leverage and see where it snaps, on 30 days of real Solana perp prices. Live liquidations and your distance to liquidation on Pacifica.">
+<meta name="theme-color" content="#0b0608"><link rel="canonical" href="https://outliq.xyz/"><meta property="og:type" content="website"><meta property="og:url" content="https://outliq.xyz/"><meta property="og:title" content="Outliq: find your limit"><meta property="og:description" content="Know your max leverage before you open. Live risk and liquidations for Pacifica perps on Solana."><meta property="og:image" content="https://outliq.xyz/card.jpg?2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@outliq">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath fill=%22%23ff5a36%22 d=%22M40.6 4.31C36.3 8.2 34.5 13.4 34.5 20.2C34.5 27.2 42.2 29.8 42.2 38.6A10.2 10.2 0 0 1 21.8 38.6C21.8 29.8 29.5 27.2 29.5 20.2C29.5 13.4 27.7 8.2 23.4 4.31A29 29 0 1 0 40.6 4.31Z%22/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Host;src:url(data:font/woff2;base64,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) format("woff2");font-weight:300 800;font-display:block}
@@ -44,8 +44,8 @@ nav a.cta:not(.logo){padding:0 20px;height:40px;line-height:40px;border-radius:2
 @media(max-height:740px) and (min-width:761px){#top h1{font-size:min(12vw,21vh);margin-top:10px}}@media(max-height:700px) and (max-width:760px){.now span{display:none}.sub{margin-top:20px}.now{margin-top:12px}}
 </style>
 <div id="stage">
-<div id="bar"><nav class="w" aria-label="Main"><a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a36" d="M40.6 4.31C36.3 8.2 34.5 13.4 34.5 20.2C34.5 27.2 42.2 29.8 42.2 38.6A10.2 10.2 0 0 1 21.8 38.6C21.8 29.8 29.5 27.2 29.5 20.2C29.5 13.4 27.7 8.2 23.4 4.31A29 29 0 1 0 40.6 4.31Z"/></svg>outliq</a><a class="x" href="#limits">Limits</a><a class="x" href="#today">Today</a><a class="x" href="docs.html">Docs</a><a href="#account">My account</a><a class="x" data-link="x" hidden>X</a><a class="cta" data-link="bot" hidden>Get alerts</a></nav></div><header id="top"><canvas id="liq" role="img" aria-label="A hanging drop of liquid copper. It stretches with leverage and breaks off where the last 30 days would have liquidated more than one entry in twenty."></canvas>
-  <div class="w"><h1><span>Find your</span><span>limit</span></h1><p class="sub">Pull the drop. It lets go where real Robinhood Chain prices would have broken it.</p><p class="now" id="now" role="status" hidden></p></div><div id="grab" aria-hidden="true"><span>Pull me</span></div></header>
+<div id="bar"><nav class="w" aria-label="Main"><a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a36" d="M40.6 4.31C36.3 8.2 34.5 13.4 34.5 20.2C34.5 27.2 42.2 29.8 42.2 38.6A10.2 10.2 0 0 1 21.8 38.6C21.8 29.8 29.5 27.2 29.5 20.2C29.5 13.4 27.7 8.2 23.4 4.31A29 29 0 1 0 40.6 4.31Z"/></svg>outliq</a><a class="x" href="#limits">Limits</a><a class="x" href="#liquidations">Liquidations</a><a class="x" href="docs.html">Docs</a><a href="#account">My account</a><a class="x" data-link="x" hidden>X</a><a class="cta" data-link="bot" hidden>Get alerts</a></nav></div><header id="top"><canvas id="liq" role="img" aria-label="A hanging drop of liquid copper. It stretches with leverage and breaks off where the last 30 days would have liquidated more than one entry in twenty."></canvas>
+  <div class="w"><h1><span>Find your</span><span>limit</span></h1><p class="sub">Pull the drop. It lets go where real Solana perp prices would have broken it.</p><p class="now" id="now" role="status" hidden></p></div><div id="grab" aria-hidden="true"><span>Pull me</span></div></header>
 
 <style>
 #test{position:relative;height:max(680px,100svh);max-height:1040px;background:radial-gradient(75% 65% at 82% 55%,#2c1015 0,var(--ink) 100%)}#fan{position:absolute;inset:0;width:100%;height:100%}#test .w{position:relative;z-index:1}
@@ -70,13 +70,13 @@ nav a.cta:not(.logo){padding:0 20px;height:40px;line-height:40px;border-radius:2
   <table id="lims"><thead><tr><th>Market</th><th class="v">Risk now</th><th class="hold">Long holds to</th><th class="hold">Short holds to</th><th>Allowed</th></tr></thead><tbody id="limr"><tr><td colspan="5" style="color:var(--mute)">Testing the largest markets</td></tr></tbody></table></div></section>
 
 <style>
-#today{padding:clamp(90px,10vw,160px) 0 0;background:radial-gradient(70% 60% at 50% 100%,#38120f 0,var(--ink) 100%)}#tot{font-size:clamp(58px,17vw,300px);font-weight:100;letter-spacing:-.065em;line-height:.86;margin-left:-.03em}#tots{font-size:clamp(18px,1.7vw,24px);margin-top:30px;max-width:none}#tip{min-height:54px;margin-top:8px;max-width:none;color:var(--mute)}
+#liquidations{padding:clamp(90px,10vw,160px) 0 0;background:radial-gradient(70% 60% at 50% 100%,#38120f 0,var(--ink) 100%)}#tot{font-size:clamp(58px,17vw,300px);font-weight:100;letter-spacing:-.065em;line-height:.86;margin-left:-.03em}#tots{font-size:clamp(18px,1.7vw,24px);margin-top:30px;max-width:none}#tip{min-height:54px;margin-top:8px;max-width:none;color:var(--mute)}
 #pile{display:block;width:100%;height:clamp(420px,62vh,640px);touch-action:pan-y}
 #list{padding:90px 0 clamp(90px,10vw,150px)}.flt{display:flex;gap:32px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.flt strong{font:200 clamp(38px,4vw,62px)/1 Jost,sans-serif;letter-spacing:-.04em;margin-right:auto}
 table{border-collapse:collapse;width:100%}th{font-weight:400;color:var(--mute);font-size:15px}th,td{text-align:right;padding:17px 0 17px 12px;border-bottom:1px solid var(--hair);white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}.lo{color:#ff8663}.sh{color:#e9dcd6}.new td{animation:in 2s}@keyframes in{from{background:#ff5a3640}}#more{margin-top:26px;height:44px;color:var(--rose)}
 @media(max-width:760px){th,td{font-size:15px;padding-left:8px}}
 </style>
-<section id="today"><div class="w"><h2 id="tot">$0</h2><p id="tots">Counting the last 24 hours of liquidations</p><p id="tip"></p></div><canvas id="pile" role="img" aria-label="Today's liquidations as drops of metal. Copper ones are longs, pearl ones are shorts, size shows dollars."></canvas></section>
+<section id="liquidations"><div class="w"><h2 id="tot">$0</h2><p id="tots">Counting liquidations</p><p id="tip"></p></div><canvas id="pile" role="img" aria-label="This week's liquidations as drops of metal. Copper ones are longs, pearl ones are shorts, size shows dollars."></canvas></section>
 <section id="list"><div class="w"><div class="flt"><strong>Just now</strong><span id="conn" role="status" style="color:var(--mute)">Connecting</span><select id="min" aria-label="Smallest size to show"><option value="0">All sizes</option><option value="100">$100 and up</option><option value="1000">$1,000 and up</option><option value="10000">$10,000 and up</option></select></div><table><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Price</th><th>When</th></tr></thead><tbody id="rows"></tbody></table><button id="more" type="button">Show more</button></div></section>
 
 <style>
@@ -88,7 +88,7 @@ table{border-collapse:collapse;width:100%}th{font-weight:400;color:var(--mute);f
 .fix{background:#160b0e;color:var(--pearl);border-radius:26px;padding:34px 38px;box-shadow:0 40px 80px -40px #5b1d1080}.pool .fix .m{color:var(--mute)}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}.two .n{font-size:clamp(32px,3.5vw,54px);margin-top:10px}
 @media(max-width:860px){.pool{grid-template-columns:minmax(0,1fr)}.fix{padding:26px;border-radius:22px}.find{flex-wrap:wrap;border:0}.find input{flex:1 1 100%;border-bottom:1px solid #1a0d1055}}
 </style>
-<section id="account"><div class="w"><h2>How close are you?</h2><p class="lead">Paste a wallet that trades on Lighter, the Robinhood Chain exchange. Outliq only reads: no connection, no signature.</p><form class="find" id="find"><input id="addr" aria-label="Wallet address or Lighter account number" placeholder="Wallet address, 0x..." autocomplete="off" spellcheck="false"><button class="btn">Check account</button></form><p id="msg" role="status"></p><div class="who" id="who" hidden></div><p class="m" id="sub"></p><div id="pools"></div></div></section>
+<section id="account"><div class="w"><h2>How close are you?</h2><p class="lead">Paste a Solana wallet that trades on Pacifica. Outliq only reads: no connection, no signature.</p><form class="find" id="find"><input id="addr" aria-label="Solana wallet address" placeholder="Solana wallet address" autocomplete="off" spellcheck="false"><button class="btn">Check account</button></form><p id="msg" role="status"></p><p class="m" id="sub"></p><div id="pools"></div></div></section>
 
 <style>
 #alerts{padding:clamp(100px,12vw,190px) 0}.lv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:40px 0 70px}.lv4 canvas{display:block;width:100%;aspect-ratio:3/4;-webkit-mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000),linear-gradient(#0000,#000 12% 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 18% 82%,#0000),linear-gradient(#0000,#000 12% 84%,#0000);mask-composite:intersect}.lv4 div{text-align:center}.lv4 .n{font-size:clamp(38px,4.6vw,74px)}.lv4 p:last-child{margin:18px auto 0;max-width:25ch;color:var(--mute)}.act{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:center}
@@ -102,17 +102,15 @@ footer{border-top:1px solid var(--hair);padding:60px 0 70px}footer .w{display:gr
 #faq{padding:0 0 clamp(90px,10vw,150px)}#faq .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:60px}#faq h2{font-size:clamp(40px,4.8vw,78px)}#faq details{border-top:1px solid var(--hair)}#faq details:last-child{border-bottom:1px solid var(--hair)}#faq summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font:300 clamp(21px,1.9vw,27px)/1.25 Jost,sans-serif;position:relative}#faq summary::-webkit-details-marker{display:none}#faq summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-8px;border:solid var(--rose);border-width:0 1.3px 1.3px 0;transform:rotate(45deg);transition:transform .25s}#faq details[open] summary::after{transform:translateY(5px) rotate(225deg)}#faq details p{padding:0 44px 26px 0;color:var(--mute)}
 @media(max-width:860px){#faq .w{grid-template-columns:minmax(0,1fr);gap:34px}}
 </style>
-<style>#token{padding:0 0 clamp(90px,10vw,150px);scroll-margin-top:100px}#token .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:34px 60px}#token h2{font-size:clamp(40px,4.8vw,78px)}#token p{color:var(--mute);margin-top:22px}.ca{display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--hair);padding-bottom:18px}.ca code{flex:1;font:300 clamp(17px,1.75vw,25px)/1.35 Jost,sans-serif;word-break:break-all;color:var(--pearl)}#token p a{color:var(--rose)}@media(max-width:860px){#token .w{grid-template-columns:minmax(0,1fr)}}</style>
-<section id="token"><div class="w"><h2>$OUTLIQ</h2><div><div class="ca"><code id="ca">0xd9e4a5211bdfc9425913e468307200f0dd9d2f92</code><button class="btn" id="cpy" type="button">Copy</button></div><p>The only $OUTLIQ contract, on Robinhood Chain. Anything with another address is not ours. <a href="https://robinhoodchain.blockscout.com/token/0xd9e4a5211bdfc9425913e468307200f0dd9d2f92" target="_blank" rel="noopener">See it in the explorer</a></p><p>Limits, liquidations and alerts work without it. Hold 100,000 $OUTLIQ and the bot watches 10 accounts for you instead of 3, with warning lines you set yourself. Send /holder to <a href="https://t.me/outliq_bot" rel="noopener">@outliq_bot</a>.</p></div></div></section>
-<section id="faq"><div class="w"><h2>Before you ask</h2><div><details open><summary>What does the limit mean?</summary><p>Outliq takes every hour of the last 30 days as an entry and holds it for 24 hours. The limit is the highest leverage at which 95% of those entries were not liquidated, lowered when the market is rough right now. It describes the past, not the next day.</p></details><details><summary>Is the liquidation price the same as on Lighter?</summary><p>It uses the same inputs: your positions, mark prices and margin rates. Funding and fees are left out, so small differences are normal. If the two disagree, trust Lighter.</p></details><details><summary>Do I need to connect a wallet?</summary><p>No. Positions on Lighter are public, so an address is enough. Outliq never asks for a key or a seed phrase. Only $OUTLIQ holders who want extra alerts sign one short text, on outliq.xyz, with no transaction.</p></details><details><summary>Can Outliq close or change my position?</summary><p>No. It only reads. It shows how much margin to add or how much to cut, and you do it on Lighter yourself.</p></details><details><summary>Why did the limit change since yesterday?</summary><p>It follows the market every hour. When moves get bigger, the limit drops. When things calm down, it climbs back, but never above what the last 30 days support.</p></details><details><summary>Why do stock markets have a night here?</summary><p>Stock perps trade around the clock while the stock exchange is closed. News that lands at night moves the price with fewer traders around, so those hours can hurt more.</p></details></div></div></section>
+<section id="faq"><div class="w"><h2>Before you ask</h2><div><details open><summary>What does the limit mean?</summary><p>Outliq takes every hour of the last 30 days as an entry and holds it for 24 hours. The limit is the highest leverage at which 95% of those entries were not liquidated, lowered when the market is rough right now. It describes the past, not the next day.</p></details><details><summary>Is the liquidation price the same as on Pacifica?</summary><p>With one open position, yes, to the cent in our tests. With several cross positions ours comes earlier. Pacifica's shown price leaves out the margin your other positions need, and liquidation starts when the whole account falls below it.</p></details><details><summary>Do I need to connect a wallet?</summary><p>No. Positions on Pacifica are public, so an address is enough. Outliq never asks for a key, a seed phrase or a signature.</p></details><details><summary>Can Outliq close or change my position?</summary><p>No. It only reads. It shows how much margin to add or how much to cut, and you do it on Pacifica yourself.</p></details><details><summary>Why did the limit change since yesterday?</summary><p>It follows the market every hour. When moves get bigger, the limit drops. When things calm down, it climbs back, but never above what the last 30 days support.</p></details><details><summary>Why do stock markets have a night here?</summary><p>Stock perps trade around the clock while the stock exchange is closed. News that lands at night moves the price with fewer traders around, so those hours can hurt more.</p></details></div></div></section>
 <style>
 footer{padding:80px 0 46px!important;background:linear-gradient(#0b0608,#1b0b0d)}footer .w{display:block!important}.ft{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:50px 40px}.ft>div{display:grid;gap:4px;align-content:start}.ft strong{font-weight:400;color:var(--mute);font-size:15px;margin-bottom:6px}.ft div>a:not(.logo){text-decoration:none;padding:5px 0;justify-self:start}.ft div>a:not(.logo):hover{color:#ff8663}.ft .big{font:200 clamp(34px,3.6vw,54px)/1.05 Jost,sans-serif;letter-spacing:-.04em;color:var(--pearl);margin-top:26px;max-width:11ch}
 .fine{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;border-top:1px solid var(--hair);margin-top:70px;padding-top:30px}.fine p{margin:0!important}.fine small{font-size:15px;color:var(--mute)}
 @media(max-width:860px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.fine{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer><div class="w"><div class="ft"><div><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff5a36" d="M40.6 4.31C36.3 8.2 34.5 13.4 34.5 20.2C34.5 27.2 42.2 29.8 42.2 38.6A10.2 10.2 0 0 1 21.8 38.6C21.8 29.8 29.5 27.2 29.5 20.2C29.5 13.4 27.7 8.2 23.4 4.31A29 29 0 1 0 40.6 4.31Z"/></svg>outliq</a><p class="big">Find your limit before the market does</p></div>
-<div><strong>Explore</strong><a href="#test">Stress test</a><a href="#limits">Market limits</a><a href="#today">Liquidations</a></div><div><strong>Your risk</strong><a href="#account">My account</a><a href="#alerts">Alerts</a><a data-link="bot" hidden>Telegram bot</a><a href="https://robinhoodchain.lighter.xyz" rel="noopener">Open Lighter</a></div><div><strong>Learn</strong><a href="#token">$OUTLIQ</a><a href="docs.html">Docs</a><a href="docs.html#limit">How limits work</a><a href="#faq">Questions</a><a data-link="x" hidden>X</a><a data-link="telegram" hidden>Telegram</a></div></div>
-<div class="fine"><p>Room is the price move that brings equity down to maintenance margin, from the positions, mark prices and margin rates Lighter publishes. Funding, fees and slippage are left out, so treat it as an estimate and Lighter's own number as final. The 30 day test assumes one isolated position and uses traded prices; real liquidations use mark price. Past moves do not limit future ones.</p><p>Outliq is a risk tool, not insurance or financial advice. Independent, and not affiliated with Robinhood or Lighter.</p><small>Outliq, 2026</small></div></div></footer>
+<div><strong>Explore</strong><a href="#test">Stress test</a><a href="#limits">Market limits</a><a href="#liquidations">Liquidations</a></div><div><strong>Your risk</strong><a href="#account">My account</a><a href="#alerts">Alerts</a><a data-link="bot" hidden>Telegram bot</a><a href="https://app.pacifica.fi" rel="noopener">Open Pacifica</a></div><div><strong>Learn</strong><a href="docs.html">Docs</a><a href="docs.html#limit">How limits work</a><a href="#faq">Questions</a><a data-link="x" hidden>X</a><a data-link="telegram" hidden>Telegram</a></div></div>
+<div class="fine"><p>Room is the price move that brings equity down to maintenance margin, from the positions, mark prices and margin rates Pacifica publishes. Funding, fees and slippage are left out, so treat it as an estimate and Pacifica's own number as final. The 30 day test assumes one isolated position and uses traded prices; real liquidations use mark price. Past moves do not limit future ones.</p><p>Outliq is a risk tool, not insurance or financial advice. Independent, and not affiliated with Pacifica or Solana.</p><small>Outliq, 2026</small></div></div></footer>
 
 <script>// Outliq risk maths. Shared by the site and the Telegram bot. No dependencies.
 (function (root, make) {
@@ -120,38 +118,6 @@ footer{padding:80px 0 46px!important;background:linear-gradient(#0b0608,#1b0b0d)
   else root.Outliq = make();
 })(typeof self !== 'undefined' ? self : this, function () {
   const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
-
-  // Lighter API -> plain market table. Margin fractions come in 1/10000.
-  function readMarkets(json) {
-    const out = {};
-    for (const m of (json && json.order_book_details) || []) {
-      if (m.status !== 'active' || !num(m.mark_price)) continue;
-      out[m.market_id] = {
-        id: m.market_id, sym: String(m.symbol), mark: num(m.mark_price),
-        mm: num(m.maintenance_margin_fraction) / 1e4,
-        maxLev: Math.floor(1e4 / (num(m.min_initial_margin_fraction) || 1e4)),
-        vol: num(m.daily_quote_token_volume), change: num(m.daily_price_change), dp: num(m.price_decimals)
-      };
-    }
-    return out;
-  }
-
-  // Lighter API account -> margin pools. Cross positions share one pool, each isolated position has its own.
-  function readAccount(a, markets) {
-    const cross = { kind: 'cross', equity: num(a.cross_asset_value), pos: [] }, pools = [], unknown = [];
-    for (const p of a.positions || []) {
-      const q = Math.abs(num(p.position));
-      if (!q) continue;
-      const mk = markets[p.market_id];
-      if (!mk) { unknown.push(String(p.symbol)); continue; }
-      const pos = { id: p.market_id, sym: String(p.symbol), s: num(p.sign) < 0 ? -1 : 1, q,
-        mark: Math.abs(num(p.position_value)) / q || mk.mark, mm: mk.mm, entry: num(p.avg_entry_price), dp: mk.dp };
-      if (num(p.margin_mode) === 1) pools.push({ kind: 'isolated', equity: num(p.allocated_margin) + num(p.unrealized_pnl), pos: [pos] });
-      else cross.pos.push(pos);
-    }
-    if (cross.pos.length) pools.unshift(cross);
-    return { index: a.account_index != null ? a.account_index : a.index, pools, unknown };
-  }
 
   // Move every position to the latest mark price and carry the profit or loss into equity.
   function remark(pools, markets) {
@@ -287,13 +253,7 @@ footer{padding:80px 0 46px!important;background:linear-gradient(#0b0608,#1b0b0d)
     return { n, line, entries, half: hits[(dead - 1) >> 1] || 0, dead, rate: dead / n, deepest: sorted[n - 1], median: sorted[n >> 1], q95, safeLev: Math.max(lev, 0) };
   }
 
-  // In a liquidation print the taker is the account being closed.
-  function readLiq(t) {
-    const takerSells = !t.is_maker_ask;
-    return { id: String(t.trade_id_str || t.trade_id), t: num(t.timestamp), sym: String(t.market_symbol || ''), side: takerSells ? 1 : -1, price: num(t.price), usd: num(t.usd_amount) };
-  }
-
-  return { num, readMarkets, readAccount, remark, paths, room, slack, level, LEVELS, assess, plan, liqMove, levFor, readCandles, dailySigma, replay, readLiq };
+  return { num, remark, paths, room, slack, level, LEVELS, assess, plan, liqMove, levFor, readCandles, dailySigma, replay };
 });
 </script><script>// Outliq volatility oracle maths: how rough is this market right now, and what leverage holds from this hour.
 // Input: closed hourly candles from core.readCandles, oldest first. No dependencies.
@@ -346,19 +306,86 @@ footer{padding:80px 0 46px!important;background:linear-gradient(#0b0608,#1b0b0d)
   const band = score => (score >= 95 ? 3 : score >= 75 ? 2 : score >= 25 ? 1 : 0);
   return { HOLD, WINDOW, WARM, sigmas, adverse, read, band, BANDS };
 });
+</script><script>// Pacifica (perps on Solana) -> the plain shapes core.js works with. Public data only. Shared by the site, the bot and the hourly job.
+(function (root, make) {
+  if (typeof module === 'object' && module.exports) module.exports = make();
+  else root.Pacifica = make();
+})(typeof self !== 'undefined' ? self : this, function () {
+  const API = 'https://api.pacifica.fi/api/v1/', WSS = 'wss://ws.pacifica.fi/ws';
+  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  // Pacifica gives 1000 credits a minute per IP and says in a header how many are left.
+  function client(base, opt) {
+    base = base || API; opt = opt || {}; let until = 0;
+    return async function get(path) {
+      for (let i = 0; ; i++) {
+        if (until > Date.now()) await sleep(until - Date.now());
+        const r = await fetch(base + path, opt.timeout && typeof AbortSignal !== 'undefined' ? { signal: AbortSignal.timeout(opt.timeout) } : undefined);
+        const h = r.headers.get('ratelimit') || '', left = /r=(\d+)/.exec(h), wait = /t=(\d+)/.exec(h);
+        if (left && num(left[1]) < (opt.reserve || 120)) until = Date.now() + (wait ? num(wait[1]) + 1 : 10) * 1000;
+        if (r.status === 429 && i < 5) { until = Math.max(until, Date.now() + 5000); continue; }
+        const j = await r.json().catch(() => null);
+        if (!j) throw new Error('Pacifica answered ' + r.status);
+        if (!j.success) { const e = new Error(j.error || 'Pacifica error'); e.code = j.code || r.status; throw e; }
+        return opt.raw ? j : j.data;
+      }
+    };
+  }
+
+  // Maintenance margin is half of the initial margin at the largest leverage of the market.
+  function readMarkets(info, prices) {
+    const p = {}, out = {}; for (const x of prices || []) p[x.symbol] = x;
+    (info || []).forEach((m, i) => {
+      const q = p[m.symbol], lev = num(m.max_leverage);
+      if (m.instrument_type !== 'perpetual' || lev < 2 || !q || !num(q.mark)) return;
+      out[i + 1] = { id: i + 1, sym: String(m.symbol), mark: num(q.mark), mm: 1 / (2 * lev), maxLev: lev, vol: num(q.volume_24h) };
+    });
+    return out;
+  }
+  const candlePath = (sym, days, now) => `kline?symbol=${encodeURIComponent(sym)}&interval=1h&start_time=${now - days * 864e5}&end_time=${now}`;
+
+  const isWallet = s => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s), short = a => a.slice(0, 4) + '...' + a.slice(-4);
+  function readAccount(addr, account, positions, markets) {
+    const bySym = {}; for (const m of Object.values(markets)) bySym[m.sym] = m;
+    const cross = { kind: 'cross', equity: num(account.cross_account_equity), pos: [] }, pools = [], unknown = [];
+    for (const p of positions || []) {
+      const q = Math.abs(num(p.amount)), m = bySym[p.symbol]; if (!q) continue;
+      if (!m) { unknown.push(String(p.symbol)); continue; }
+      const s = p.side === 'ask' ? -1 : 1, pos = { id: m.id, sym: m.sym, s, q, mark: m.mark, mm: m.mm, entry: num(p.entry_price) };
+      if (p.isolated) pools.push({ kind: 'isolated', equity: num(p.margin) + s * q * (m.mark - pos.entry), pos: [pos] });
+      else cross.pos.push(pos);
+    }
+    if (cross.pos.length) pools.unshift(cross);
+    return { index: addr, pools, unknown };
+  }
+  async function loadAccount(get, addr, markets) {
+    const [a, p] = await Promise.all([get('account?account=' + addr), get('positions?account=' + addr)]);
+    return readAccount(addr, a, p, markets);
+  }
+
+  // A trade from the stream or from history -> a liquidation, or null for anything else.
+  function readLiq(t) {
+    const cause = t.tc || t.cause, d = t.d || t.side;
+    if (!/liquidation/.test(cause) || (t.event_type && t.event_type !== 'fulfill_taker') || !/^close_/.test(d)) return null;
+    const price = num(t.p || t.price);
+    return { id: String(t.h || t.history_id), t: num(t.t || t.created_at), sym: String(t.s || t.symbol), side: d === 'close_long' ? 1 : -1, price, usd: num(t.a || t.amount) * price };
+  }
+  const subscribe = (ws, syms) => { const s = p => ws.readyState === 1 && ws.send(JSON.stringify({ method: 'subscribe', params: p })); s({ source: 'prices' }); syms.forEach((x, i) => setTimeout(s, i * 15, { source: 'trades', symbol: x })); };
+  return { API, WSS, client, readMarkets, candlePath, isWallet, short, readAccount, loadAccount, readLiq, subscribe };
+});
 </script>
 <script>{
 // Fill these in when the accounts exist. Empty links stay hidden.
 const LINKS={x:'https://x.com/outliq',telegram:'',bot:'https://t.me/outliq_bot'};
-const API='https://api.rh.lighter.xyz/api/v1/',WSS='wss://api.rh.lighter.xyz/stream?readonly=true',K=Outliq,$=s=>document.getElementById(s);
+const PX=Pacifica,get=PX.client(),K=Outliq,$=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=n=>n<10?'$'+n.toFixed(2):'$'+Math.round(n).toLocaleString('en-US');
 const pct=(x,d)=>(x*100).toFixed(d??(x<.1?1:0))+'%',price=n=>n.toLocaleString('en-US',{maximumSignificantDigits:6}),side=s=>s>0?'Long':'Short';
-const get=async p=>{const r=await fetch(API+p),j=await r.json().catch(()=>null);if(!j)throw Error('Lighter answered '+r.status);return j};
 const mem={get(k){try{return localStorage.getItem('outliq.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('outliq.'+k,v)}catch{}}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fill=r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min||1)*100+'%');
 document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;a.rel='noopener';a.hidden=false}});
 // One page, plain addresses: /limits scrolls to #limits without loading anything.
-const spots=['test','limits','today','account','alerts','token','faq'],web=location.protocol.startsWith('http');
+const spots=['test','limits','liquidations','account','alerts','faq'],web=location.protocol.startsWith('http');
 const goTo=(id,how)=>{const e=spots.includes(id)&&$(id);(e||$('top')).scrollIntoView({behavior:how||(calm?'auto':'smooth')})};
 // Live data above a section can push it down. Hold the place for a few seconds, until the visitor moves the page.
 let pin=null;const unpin=()=>{if(pin){pin.disconnect();pin=null}};
@@ -374,16 +401,14 @@ if(web){
 }
 // The bar stays at the top. On a phone it steps aside while you read down and returns when you move up.
 {const bar=$('bar');let was=scrollY;const roll=()=>{const y=Math.max(0,scrollY);bar.classList.toggle('on',y>24);if(Math.abs(y-was)>6||y<80){bar.classList.toggle('off',y>was&&y>80);was=y}};addEventListener('scroll',roll,{passive:true});roll();
-const part={limits:'limits',today:'today',list:'today',account:'account'},mark=new IntersectionObserver(l=>{for(const e of l){const a=bar.querySelector(`a[href$="${part[e.target.id]}"]`);if(e.isIntersecting){bar.querySelectorAll('[aria-current]').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','true')}else if(![...document.querySelectorAll(Object.keys(part).map(k=>'#'+k))].some(x=>part[x.id]===part[e.target.id]&&x.getBoundingClientRect().top<innerHeight*.4&&x.getBoundingClientRect().bottom>innerHeight*.4))a.removeAttribute('aria-current')}},{rootMargin:'-40% 0px -60% 0px'});Object.keys(part).forEach(k=>mark.observe($(k)))}
+const part={limits:'limits',liquidations:'liquidations',list:'liquidations',account:'account'},mark=new IntersectionObserver(l=>{for(const e of l){const a=bar.querySelector(`a[href$="${part[e.target.id]}"]`);if(e.isIntersecting){bar.querySelectorAll('[aria-current]').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','true')}else if(![...document.querySelectorAll(Object.keys(part).map(k=>'#'+k))].some(x=>part[x.id]===part[e.target.id]&&x.getBoundingClientRect().top<innerHeight*.4&&x.getBoundingClientRect().bottom>innerHeight*.4))a.removeAttribute('aria-current')}},{rootMargin:'-40% 0px -60% 0px'});Object.keys(part).forEach(k=>mark.observe($(k)))}
 let M={},dir=1;const order=()=>Object.values(M).sort((a,b)=>b.vol-a.vol),idOf=s=>order().find(m=>m.sym===s);
 
 const sig={},candles={};
 async function load30(id){
   const c=candles[id];if(c&&Date.now()-c.at<36e5)return c.data;
-  const n=Math.floor(Date.now()/1000),q=(a,b)=>get(`candles?market_id=${id}&resolution=1h&start_timestamp=${a}&end_timestamp=${b}&count_back=500`);
-  // Lighter returns at most 500 candles per call. Two calls cover 30 days plus the run-up for the volatility reading.
-  const [a,b]=await Promise.all([q(n-40*86400,n-20*86400),q(n-20*86400,n)]);
-  const data=K.readCandles({c:[...(a.c||[]),...(b.c||[])]});candles[id]={at:Date.now(),data};sig[id]=K.dailySigma(data.slice(-168));return data;
+  // 30 days plus the run-up for the volatility reading, in one call.
+  const data=K.readCandles({c:await get(PX.candlePath(M[id].sym,40,Date.now()))});candles[id]={at:Date.now(),data};sig[id]=K.dailySigma(data.slice(-168));return data;
 }
 
 // Volatility right now. The limit is the 30 day one, lowered when current volatility calls for it.
@@ -604,7 +629,6 @@ const slot=i=>{i=Math.max(0,Math.min(41,i));if(i!==wk.sel){wk.sel=i;sheet()}};
 $('heat').onpointermove=$('heat').onpointerdown=e=>{const b=$('heat').getBoundingClientRect();slot(Math.floor((e.clientX-b.left)/b.width*42))};$('heat').onpointerleave=e=>{if(e.pointerType==='mouse')slot(wk.worst)};
 $('heat').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1,ArrowUp:6,ArrowDown:-6}[e.key];if(d){e.preventDefault();slot(wk.sel+d)}};
 new ResizeObserver(sheet).observe($('heat'));
-$('cpy').onclick=async()=>{try{await navigator.clipboard.writeText($('ca').textContent);$('cpy').textContent='Copied'}catch{getSelection().selectAllChildren($('ca'));$('cpy').textContent='Selected'}setTimeout(()=>$('cpy').textContent='Copy',2000)};
 $('mk').onchange=stress;$('lv').oninput=()=>{const L=toL(+$('lv').value);if(L===cur)return fill($('lv'));cur=L;stress()};
 $('lv').onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key],L=e.key==='Home'?1:e.key==='End'?maxL:d?cur+d:0;if(!d&&!L)return;e.preventDefault();setLev(L);stress()};
 drop.onhand=L=>{if(L!==cur){setLev(L);stress()}};
@@ -612,13 +636,13 @@ $('sd').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x 
 
 // Account
 const ask=async pools=>{for(const id of new Set(pools.flatMap(p=>p.pos.map(x=>x.id))))if(sig[id]==null)await load30(id).catch(()=>{})};
-let acc=null,subs=[],real='',aim=0,held=false;
+let acc=null,real='',aim=0,held=false;
 function example(){
-  const pos=[['ETH',1,14000],['NVDA',1,6000],['BTC',-1,5000]].map(([s,d,n])=>{const m=idOf(s);return m&&{id:m.id,sym:s,s:d,q:n/m.mark,mark:m.mark,mm:m.mm}}).filter(Boolean);
+  const pos=[['SOL',1,9000],['HYPE',1,4000],['BTC',-1,5000]].map(([s,d,n])=>{const m=idOf(s);return m&&{id:m.id,sym:s,s:d,q:n/m.mark,mark:m.mark,mm:m.mm}}).filter(Boolean);
   return{pools:[{kind:'cross',equity:2100,pos}],unknown:[]};
 }
 function draw(){
-  if(!acc)return;$('sub').textContent=real?`Account ${acc.index}, live from Lighter.`:'Showing a made-up account on live prices until you enter yours.';
+  if(!acc)return;$('sub').textContent=real?`Account ${PX.short(acc.index)}, live from Pacifica.`:'Showing a made-up account on live prices until you enter yours.';
   if(!acc.pools.length){$('pools').innerHTML='<p style="margin-top:26px;font-size:22px">No open positions here, so nothing can be liquidated.</p>';return}
   $('pools').innerHTML=K.remark(acc.pools,M).map((pool,i)=>{
     const r=K.assess(pool,sig),w=r.worst,t=aim||Math.min(.4,Math.max(.12,Math.ceil(3*w.sigma*100)/100)),p=K.plan(pool,t),far=Number.isFinite(w.x);
@@ -631,25 +655,23 @@ function draw(){
 $('pools').addEventListener('input',e=>{if(!e.target.matches('.aim'))return;aim=e.target.value/100;held=true;fill(e.target);e.target.previousElementSibling.textContent='Room I want: '+pct(aim,0)});
 $('pools').addEventListener('change',e=>{if(e.target.matches('.aim')){held=false;const id=e.target.id;draw();$(id)?.focus({preventScroll:true})}});
 async function open(index){
-  const j=await get('account?by=index&value='+index),a=j.accounts?.[0];if(!a)throw Error('nf');
-  const next=K.readAccount(a,M);await ask(next.pools);if(held)return;acc=next;real=String(index);for(const b of $('who').children)b.setAttribute('aria-pressed',b.dataset.i===real);draw();
+  const next=await PX.loadAccount(get,index,M);await ask(next.pools);if(held)return;acc=next;real=String(index);draw();
 }
 async function find(v){
-  v=v.trim();const num=/^\d{1,15}$/.test(v);
-  if(!num&&!/^0x[0-9a-fA-F]{40}$/.test(v)){$('msg').textContent='That is not a wallet address. It starts with 0x and has 40 characters after it.';return}
+  v=v.trim();
+  if(!PX.isWallet(v)){$('msg').textContent='That is not a Solana wallet address. It has 32 to 44 letters and digits and no 0x.';return}
   $('msg').textContent='Reading the account';
-  try{
-    if(num)subs=[+v];else{const j=await get('accountsByL1Address?l1_address='+v);subs=(j.sub_accounts||[]).map(a=>a.index);if(!subs.length)throw Error('nf')}
-    $('who').hidden=subs.length<2;$('who').innerHTML=subs.slice(0,12).map(i=>`<button type="button" data-i="${+i}">Account ${+i}</button>`).join('');
-    aim=0;await open(subs[0]);$('msg').textContent='';mem.set('addr',v);return true;
-  }catch(e){$('msg').textContent=e.message==='nf'?'This wallet has no Lighter account on Robinhood Chain. Check the address, or deposit there first.':'Lighter did not answer. Wait a moment and check again.'}
+  try{aim=0;await open(v);$('msg').textContent='';mem.set('addr',v);return true}
+  catch(e){$('msg').textContent=e.code===404?'This wallet has no Pacifica account. Check the address, or deposit there first.':'Pacifica did not answer. Wait a moment and check again.'}
 }
 $('find').onsubmit=async e=>{e.preventDefault();if(await find($('addr').value))$('sub').scrollIntoView({block:'center'})};
-$('who').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.i).catch(()=>{$('msg').textContent='Lighter did not answer. Try that account again.'})};
 
 // Liquidations
-const L=new Map();let fresh=new Set(),dirty=false,rows=8;
-// Today's liquidations as balls. Area follows dollars (softened, so small ones stay visible).
+const L=new Map(),WEEK=7*864e5;let hist=null;
+// The hourly file goes back a week at most. Until it does, say how far it goes.
+const span=()=>{const h=hist?Math.floor((Date.now()-hist.since)/36e5):0;return h>=167?'the last 7 days':h>=48?`the last ${Math.floor(h/24)} days`:h>=2?`the last ${h} hours`:'the last hour'};
+let fresh=new Set(),dirty=false,rows=8;
+// This week's liquidations as balls. Area follows dollars (softened, so small ones stay visible).
 let balls=[],pid=0,pon=false,plast=0,ptr=null,pscale=1;const pc=$('pile'),pg=pc.getContext('2d');
 function psize(){const b=Math.min(3,devicePixelRatio||1);pc.width=Math.round(pc.clientWidth*b);pc.height=Math.round(pc.clientHeight*b);pg.setTransform(b,0,0,b,0,0)}
 function wave(day){
@@ -694,25 +716,25 @@ const eye3=new IntersectionObserver(e=>{pon=e[0].isIntersecting;pkick()});eye3.o
 const ro3=new ResizeObserver(()=>{psize();if(calm)pdraw()});ro3.observe(pc);
 const ago=t=>{const s=Math.max(0,(Date.now()-t)/1000);return s<60?Math.floor(s)+'s ago':s<3600?Math.floor(s/60)+'m ago':s<86400?Math.floor(s/3600)+'h ago':Math.floor(s/86400)+'d ago'};
 function feed(){
-  const all=[...L.values()].sort((a,b)=>b.t-a.t),day=all.filter(l=>Date.now()-l.t<864e5),sum=s=>day.filter(l=>l.side===s).reduce((t,l)=>t+l.usd,0),lo=sum(1),sh=sum(-1);
+  const all=[...L.values()].sort((a,b)=>b.t-a.t),day=all.filter(l=>Date.now()-l.t<WEEK),sum=s=>day.filter(l=>l.side===s).reduce((t,l)=>t+l.usd,0),lo=sum(1),sh=sum(-1);
   $('tot').textContent=lo+sh?usd(lo+sh):'$0';
-  $('tots').innerHTML=day.length?`liquidated on Robinhood Chain perps in 24 hours, at least: ${usd(lo)} of longs, ${usd(sh)} of shorts.`:all.length?'Nobody liquidated in the last 24 hours.':'Counting the last 24 hours of liquidations';
+  $('tots').innerHTML=day.length?`liquidated on Pacifica in ${span()}: ${usd(lo)} of longs, ${usd(sh)} of shorts, ${day.length.toLocaleString('en-US')} closes.`:hist?'Nobody liquidated this week.':'Counting liquidations';
   wave(day);
   const min=+$('min').value,list=all.filter(l=>l.usd>=min);
   $('rows').innerHTML=list.length?list.slice(0,rows).map(l=>`<tr class="${fresh.has(l.id)?'new':''}"><td>${esc(l.sym)}</td><td class="${l.side>0?'lo':'sh'}">${side(l.side)}</td><td>${usd(l.usd)}</td><td>${price(l.price)}</td><td class="m">${ago(l.t)}</td></tr>`).join(''):`<tr><td colspan="5" class="m">${L.size?'None this large yet. Pick a smaller size.':'Waiting for the first prints.'}</td></tr>`;
   $('more').hidden=list.length<=rows;fresh.clear();dirty=false;
 }
 $('min').onchange=()=>{rows=8;feed()};$('more').onclick=()=>{rows+=20;feed()};
-const hint='Copper drops are longs, pearl drops are shorts. Push them around. Lighter sends only the latest closes per market, so the true total can be higher.';$('tip').textContent=hint;
+const hint='Copper drops are longs, pearl drops are shorts. Push them around. Updated live, with history refreshed every hour.';$('tip').textContent=hint;
 pc.onpointermove=e=>{const q=pc.getBoundingClientRect();ptr={x:e.clientX-q.left,y:e.clientY-q.top};let b=null,d=1e9;for(const o of balls){const k=Math.hypot(o.x-ptr.x,o.y-ptr.y)-o.r;if(k<d){d=k;b=o}}if(b&&d<90)$('tip').textContent=`${b.l.sym} ${side(b.l.side).toLowerCase()}: ${usd(b.l.usd)} closed at ${price(b.l.price)}, ${ago(b.l.t)}`};
 pc.onpointerleave=()=>{ptr=null;$('tip').textContent=hint};
 function connect(){
-  const ws=new WebSocket(WSS);let beat=Date.now();const g=setInterval(()=>{if(Date.now()-beat>6e4)ws.close()},1e4);
-  ws.onopen=()=>{$('conn').textContent='Live';const s=c=>ws.readyState===1&&ws.send(JSON.stringify({type:'subscribe',channel:c}));s('market_stats/all');order().forEach((m,i)=>setTimeout(s,i*40,'trade/'+m.id))};
+  const ws=new WebSocket(PX.WSS);let beat=Date.now();const g=setInterval(()=>{if(Date.now()-beat>6e4)ws.close();else if(ws.readyState===1)ws.send('{"method":"ping"}')},2e4);
+  const by={};for(const m of Object.values(M))by[m.sym]=m;
+  ws.onopen=()=>{$('conn').textContent='Live';PX.subscribe(ws,order().map(m=>m.sym))};
   ws.onmessage=e=>{beat=Date.now();let j;try{j=JSON.parse(e.data)}catch{return}
-    if(j.type==='ping')return ws.send('{"type":"pong"}');
-    if(j.market_stats)for(const[id,s]of Object.entries(j.market_stats))if(M[id]&&K.num(s.mark_price))M[id].mark=K.num(s.mark_price);
-    for(const t of j.liquidation_trades||[]){const l=K.readLiq(t);if(!L.has(l.id)){L.set(l.id,l);if(j.type==='update/trade'){fresh.add(l.id);drop.live(l.usd)}dirty=true}}};
+    if(j.channel==='prices')for(const p of j.data||[]){const m=by[p.symbol],v=K.num(p.mark);if(m&&v)m.mark=v}
+    if(j.channel==='trades')for(const t of j.data||[]){const l=PX.readLiq(t);if(l&&!L.has(l.id)){L.set(l.id,l);fresh.add(l.id);drop.live(l.usd);dirty=true}}};
   ws.onclose=()=>{clearInterval(g);$('conn').textContent='Reconnecting';setTimeout(connect,3000)};
 }
 
@@ -723,41 +745,49 @@ $('tab').onclick=async()=>{
   if(!real){$('account').scrollIntoView();$('addr').focus({preventScroll:true});$('msg').textContent='Enter your wallet first, then turn on watching.';return}
   try{ac=ac||new AudioContext();ac.resume()}catch{}
   let ok=false;try{ok=await Notification.requestPermission()==='granted'}catch{}
-  on=true;lvl=0;$('tab').textContent='Stop watching';$('tabs').textContent=`Watching account ${real} while this tab is open.${ok?'':' Notifications are off, so you will hear a tone instead.'}`;
+  on=true;lvl=0;$('tab').textContent='Stop watching';$('tabs').textContent=`Watching account ${PX.short(real)} while this tab is open.${ok?'':' Notifications are off, so you will hear a tone instead.'}`;
 };
 function alarm(){
   if(!on||!acc)return;const rs=K.remark(acc.pools,M).map(p=>K.assess(p,sig).worst);if(!rs.length){lvl=0;document.title=T0;return}
   const w=rs.reduce((a,b)=>b.level>a.level||b.level===a.level&&b.x<a.x?b:a),now=Number.isFinite(w.x)?pct(w.x)+' of room':'no liquidation price';document.title=`${K.LEVELS[w.level]}, ${now}`;
-  if(w.level>lvl||w.level===3&&Date.now()-sent>6e5){sent=Date.now();const s=`${K.LEVELS[w.level]}: ${now} on account ${real}`;$('tabs').textContent=s;try{new Notification('Outliq',{body:s})}catch{}
+  if(w.level>lvl||w.level===3&&Date.now()-sent>6e5){sent=Date.now();const s=`${K.LEVELS[w.level]}: ${now} on account ${PX.short(real)}`;$('tabs').textContent=s;try{new Notification('Outliq',{body:s})}catch{}
     try{const o=ac.createOscillator(),v=ac.createGain();o.connect(v).connect(ac.destination);o.frequency.value=w.level===3?880:520;v.gain.setValueAtTime(.2,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1);o.start();o.stop(ac.currentTime+1)}catch{}}
   lvl=w.level;
 }
-// Limits for the largest markets, loaded one by one when the table comes into view: Lighter allows 60 requests a minute.
+// Limits and past liquidations are counted once an hour by a public job, so a visitor does not download a month of candles per market.
+const FILE='https://raw.githubusercontent.com/outliqxyz/outliq/data/data.json';
+let past=Promise.resolve();
+async function loadPast(){
+  try{const r=await fetch(FILE),j=r.ok?await r.json():null;if(!j||!Array.isArray(j.liq))return;hist=j;
+    for(const [id,sym,side,usd,price,t] of j.liq)if(!L.has(id))L.set(id,{id,sym,side,usd,price,t});feed()}catch{}
+}
+// Without a fresh file the largest markets are tested right here, one by one.
 let limOn=false;
 // Every row has its place from the start, so the page below does not move while limits load.
-const limRows=done=>{const ids=new Set(done.map(d=>d[0].id));$('limr').innerHTML=done.map(([m,l,h])=>{const cell=v=>`<td class="hold"><b>${v.toFixed(1)}x</b><i style="--w:${Math.max(2,Math.min(100,v/m.maxLev*100)).toFixed(0)}%"></i></td>`;return`<tr><td><button type="button" data-m="${+m.id}">${esc(m.sym)}</button></td><td class="v">${nowOf(m)?.score??'New'}</td>${cell(l)}${cell(h)}<td>${m.maxLev}x</td></tr>`}).join('')+limList.filter(m=>!ids.has(m.id)).map(m=>{const c='<td class="hold" style="opacity:.35"><b>...</b><i style="--w:0%"></i></td>';return`<tr><td><button type="button" data-m="${+m.id}">${esc(m.sym)}</button></td><td class="v"></td>${c}${c}<td>${m.maxLev}x</td></tr>`}).join('')};
+const limRows=done=>{const ids=new Set(done.map(d=>d[0].id));$('limr').innerHTML=done.map(([m,l,h,q])=>{const cell=v=>`<td class="hold"><b>${v.toFixed(1)}x</b><i style="--w:${Math.max(2,Math.min(100,v/m.maxLev*100)).toFixed(0)}%"></i></td>`;return`<tr><td><button type="button" data-m="${+m.id}">${esc(m.sym)}</button></td><td class="v">${q??'New'}</td>${cell(l)}${cell(h)}<td>${m.maxLev}x</td></tr>`}).join('')+limList.filter(m=>!ids.has(m.id)).map(m=>{const c='<td class="hold" style="opacity:.35"><b>...</b><i style="--w:0%"></i></td>';return`<tr><td><button type="button" data-m="${+m.id}">${esc(m.sym)}</button></td><td class="v"></td>${c}${c}<td>${m.maxLev}x</td></tr>`}).join('')};
 let limList=[];
 async function limits(){
-  if(limOn||!limList.length)return;limOn=true;const done=[];
+  if(limOn||!limList.length)return;limOn=true;const done=[];await Promise.race([past,new Promise(r=>setTimeout(r,4000))]);
+  if(hist&&Date.now()-hist.at<3*36e5){for(const m of limList){const x=hist.limits[m.sym];if(x)done.push([m,x[1],x[2],x[0]])}limList=limList.filter(m=>hist.limits[m.sym]);if(done.length)return limRows(done)}
   for(const m of limList.slice()){
     const had=!!candles[m.id];
     try{const c=(await load30(m.id)).filter(k=>k.t>=Date.now()-30*864e5),a=tighten(K.replay(c,1,2,m.mm,m.maxLev),m,1),b=tighten(K.replay(c,-1,2,m.mm,m.maxLev),m,-1);if(a.n<24){limList=limList.filter(x=>x!==m);limRows(done);continue}
-      done.push([m,a.safeLev,b.safeLev]);
+      done.push([m,a.safeLev,b.safeLev,nowOf(m)?.score]);
       limRows(done)}catch{}
-    if(!had)await new Promise(r=>setTimeout(r,1400));
+    if(!had)await new Promise(r=>setTimeout(r,3000));
   }
   if(!done.length){$('limr').innerHTML='<tr><td colspan="5" style="color:var(--mute)">Prices did not load. Scroll back here in a minute.</td></tr>';limOn=false}
 }
 const eye4=new IntersectionObserver(e=>{if(e[0].isIntersecting)limits()},{rootMargin:'300px'});eye4.observe($('limits'));
 $('limr').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('mk').value=b.dataset.m;stress();$('top').scrollIntoView()};
 async function start(){
-  try{M=K.readMarkets(await get('orderBookDetails'));if(!Object.keys(M).length)throw 0}
+  try{const[i,q]=await Promise.all([get('info'),get('info/prices')]);M=PX.readMarkets(i,q);if(!Object.keys(M).length)throw 0}
   catch{$('fate').textContent='Live prices did not load. Retrying.';showLev();pull(cur,0,{safeLev:15,rate:0});return setTimeout(start,5000)}
-    $('mk').innerHTML=order().map(m=>`<option value="${+m.id}">${esc(m.sym)}</option>`).join('');const e=idOf('ETH');if(e)$('mk').value=e.id;
-  limList=order().slice(0,12);limRows([]);feed();connect();acc=example();draw();await stress();
+    $('mk').innerHTML=order().map(m=>`<option value="${+m.id}">${esc(m.sym)}</option>`).join('');const e=idOf('SOL');if(e)$('mk').value=e.id;
+  limList=order().slice(0,12);limRows([]);feed();connect();past=loadPast();setInterval(loadPast,36e5);acc=example();draw();await stress();
   const saved=mem.get('addr');if(saved){$('addr').value=saved;find(saved)}else{const a=acc;await ask(a.pools);draw()}
   setInterval(()=>{if(dirty)feed();if(!held&&!$('pools').contains(document.activeElement))draw();tag();alarm()},2000);setInterval(feed,30000);
-  setInterval(()=>{if(real&&(!document.hidden||on))open(real).catch(()=>{})},30000);
+  setInterval(()=>{if(real&&(!document.hidden||on))open(real).catch(()=>{})},45000);
 }
 start();
 }</script></body></html>

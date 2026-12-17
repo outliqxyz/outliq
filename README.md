@@ -2,11 +2,13 @@
 
 Know your max leverage before you open.
 
-Outliq shows leverage limits, current risk, live liquidations and distance to liquidation for Lighter perps on Robinhood Chain. It only reads public data and never asks for a key.
+Outliq shows leverage limits, current risk, liquidations and distance to liquidation for Pacifica perps on Solana. It only reads public data and never asks for a key.
 
 - Site: https://outliq.xyz
-- Docs: https://outliq.xyz/docs.html
+- Docs: https://outliq.xyz/docs
 - Alerts in Telegram: https://t.me/outliq_bot
 - X: https://x.com/outliq
 
-Estimates from past prices, not financial advice. Not affiliated with Robinhood or Lighter.
+`job/collect.js` runs every hour and writes limits and a week of liquidations to the `data` branch. The maths is in `src/`.
+
+Estimates from past prices, not financial advice. Not affiliated with Pacifica or Solana.
