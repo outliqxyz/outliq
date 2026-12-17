@@ -379,7 +379,7 @@ footer{padding:80px 0 46px!important;background:linear-gradient(#0b0608,#1b0b0d)
 // Fill these in when the accounts exist. Empty links stay hidden.
 const LINKS={x:'https://x.com/outliq',telegram:'',bot:'https://t.me/outliq_bot'};
 const PX=Pacifica,get=PX.client(),K=Outliq,$=s=>document.getElementById(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=n=>n<10?'$'+n.toFixed(2):'$'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=n=>n&&n<10?'$'+n.toFixed(2):'$'+Math.round(n).toLocaleString('en-US');
 const pct=(x,d)=>(x*100).toFixed(d??(x<.1?1:0))+'%',price=n=>n.toLocaleString('en-US',{maximumSignificantDigits:6}),side=s=>s>0?'Long':'Short';
 const mem={get(k){try{return localStorage.getItem('outliq.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('outliq.'+k,v)}catch{}}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fill=r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min||1)*100+'%');
@@ -635,7 +635,9 @@ drop.onhand=L=>{if(L!==cur){setLev(L);stress()}};
 $('sd').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('sd').children)x.setAttribute('aria-pressed',x===b);dir=+b.dataset.v;stress()};
 
 // Account
-const ask=async pools=>{for(const id of new Set(pools.flatMap(p=>p.pos.map(x=>x.id))))if(sig[id]==null)await load30(id).catch(()=>{})};
+// Typical daily moves come from the hourly file; only markets missing there are counted here.
+const known=()=>{if(hist)for(const m of Object.values(M)){const x=hist.limits[m.sym];if(x&&x[3]&&sig[m.id]==null)sig[m.id]=x[3]}};
+const ask=async pools=>{await Promise.race([past,new Promise(r=>setTimeout(r,3000))]);known();for(const id of new Set(pools.flatMap(p=>p.pos.map(x=>x.id))))if(sig[id]==null)await load30(id).catch(()=>{})};
 let acc=null,real='',aim=0,held=false;
 function example(){
   const pos=[['SOL',1,9000],['HYPE',1,4000],['BTC',-1,5000]].map(([s,d,n])=>{const m=idOf(s);return m&&{id:m.id,sym:s,s:d,q:n/m.mark,mark:m.mark,mm:m.mm}}).filter(Boolean);
@@ -655,7 +657,7 @@ function draw(){
 $('pools').addEventListener('input',e=>{if(!e.target.matches('.aim'))return;aim=e.target.value/100;held=true;fill(e.target);e.target.previousElementSibling.textContent='Room I want: '+pct(aim,0)});
 $('pools').addEventListener('change',e=>{if(e.target.matches('.aim')){held=false;const id=e.target.id;draw();$(id)?.focus({preventScroll:true})}});
 async function open(index){
-  const next=await PX.loadAccount(get,index,M);await ask(next.pools);if(held)return;acc=next;real=String(index);draw();
+  const next=await PX.loadAccount(get,index,M);if(held)return;acc=next;real=String(index);known();draw();ask(next.pools).then(()=>{if(acc===next&&!held)draw()});
 }
 async function find(v){
   v=v.trim();
@@ -669,7 +671,7 @@ $('find').onsubmit=async e=>{e.preventDefault();if(await find($('addr').value))$
 // Liquidations
 const L=new Map(),WEEK=7*864e5;let hist=null;
 // The hourly file goes back a week at most. Until it does, say how far it goes.
-const span=()=>{const h=hist?Math.floor((Date.now()-hist.since)/36e5):0;return h>=167?'the last 7 days':h>=48?`the last ${Math.floor(h/24)} days`:h>=2?`the last ${h} hours`:'the last hour'};
+const span=()=>{const h=hist?Math.floor((Date.now()-hist.since)/36e5):0;return!hist?'since you opened this page':h>=167?'in the last 7 days':h>=48?`in the last ${Math.floor(h/24)} days`:h>=2?`in the last ${h} hours`:'in the last hour'};
 let fresh=new Set(),dirty=false,rows=8;
 // This week's liquidations as balls. Area follows dollars (softened, so small ones stay visible).
 let balls=[],pid=0,pon=false,plast=0,ptr=null,pscale=1;const pc=$('pile'),pg=pc.getContext('2d');
@@ -718,7 +720,7 @@ const ago=t=>{const s=Math.max(0,(Date.now()-t)/1000);return s<60?Math.floor(s)+
 function feed(){
   const all=[...L.values()].sort((a,b)=>b.t-a.t),day=all.filter(l=>Date.now()-l.t<WEEK),sum=s=>day.filter(l=>l.side===s).reduce((t,l)=>t+l.usd,0),lo=sum(1),sh=sum(-1);
   $('tot').textContent=lo+sh?usd(lo+sh):'$0';
-  $('tots').innerHTML=day.length?`liquidated on Pacifica in ${span()}: ${usd(lo)} of longs, ${usd(sh)} of shorts, ${day.length.toLocaleString('en-US')} closes.`:hist?'Nobody liquidated this week.':'Counting liquidations';
+  $('tots').innerHTML=day.length?`liquidated on Pacifica ${span()}: ${usd(lo)} of longs, ${usd(sh)} of shorts, in ${day.length.toLocaleString('en-US')} ${day.length===1?'close':'closes'}.`:hist?'Nobody liquidated this week.':'Counting liquidations';
   wave(day);
   const min=+$('min').value,list=all.filter(l=>l.usd>=min);
   $('rows').innerHTML=list.length?list.slice(0,rows).map(l=>`<tr class="${fresh.has(l.id)?'new':''}"><td>${esc(l.sym)}</td><td class="${l.side>0?'lo':'sh'}">${side(l.side)}</td><td>${usd(l.usd)}</td><td>${price(l.price)}</td><td class="m">${ago(l.t)}</td></tr>`).join(''):`<tr><td colspan="5" class="m">${L.size?'None this large yet. Pick a smaller size.':'Waiting for the first prints.'}</td></tr>`;

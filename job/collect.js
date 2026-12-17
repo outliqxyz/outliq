@@ -7,7 +7,7 @@ const get = X.client(process.env.PACIFICA_API, { timeout: 30000, reserve: 200 })
 function limits(data, m, now) {
   const closed = data.filter(k => k.t + 36e5 <= now), v = R.read(closed, closed.length), c = data.filter(k => k.t >= now - 30 * 864e5);
   const one = s => { const r = K.replay(c, s, 2, m.mm, m.maxLev); if (!(r.n >= 24)) return null; return v ? Math.min(r.safeLev, Math.floor(K.levFor(s > 0 ? v.moveLong : v.moveShort, m.mm, s) * 10 + 1e-9) / 10) : r.safeLev; };
-  const l = one(1), s = one(-1); return l && s ? [v ? v.score : null, l, s] : null;
+  const l = one(1), s = one(-1); return l && s ? [v ? v.score : null, l, s, +K.dailySigma(data.slice(-168)).toFixed(5)] : null;
 }
 
 (async () => {
